@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VISKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; overflow-x: hidden; }
+        
+        /* Layout Sidebar Kiri (Branding & Navigasi) */
+        .login-sidebar {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+        }
+        
+        /* Layout Kanan (Form Login) */
+        .login-form-area {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-login {
+            width: 100%;
+            max-width: 420px;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            background: white;
+            padding: 40px;
+        }
+
+        /* Desain Tombol Kembali di Sidebar */
+        .btn-back-sidebar {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-back-sidebar:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        /* Percantik Input Form */
+        .form-control { background-color: #f8f9fa; border: 1px solid #e9ecef; padding: 12px 15px; }
+        .form-control:focus { background-color: #fff; border-color: #8f94fb; box-shadow: none; }
+        .input-group-text { background-color: #f8f9fa; border: 1px solid #e9ecef; border-right: none; }
+        .input-group .form-control { border-left: none; border-right: none; }
+        .input-group .btn-visibility { background-color: #f8f9fa; border: 1px solid #e9ecef; border-left: none; }
+    </style>
+</head>
+<body>
+
+<div class="row g-0">
+    
+    <div class="col-lg-5 d-none d-lg-flex login-sidebar animate__animated animate__fadeInLeft">
+        <div>
+            <a href="{{ url_for('main.index') }}" class="btn-back-sidebar">
+                <i class="fas fa-arrow-left me-2"></i> Kembali ke Beranda
+            </a>
+        </div>
+        
+        <div class="text-center">
+            <i class="fas fa-cookie-bite fa-5x mb-4 text-white opacity-75"></i>
+            <h1 class="fw-bold display-5 mb-2">VISKA</h1>
+            <p class="fs-5 opacity-75 fw-light">Vision Kastengel Analyzer<br></p>
+        </div>
+        
+        <div class="text-center">
+            <small class="opacity-50 fw-light">dibuat oleh Fajrin Ad-Duali &copy; 2026</small>
+        </div>
+    </div>
+
+    <div class="col-lg-7 login-form-area animate__animated animate__fadeInRight">
+        <div class="card-login">
+            
+            <div class="text-center mb-4 d-lg-none">
+                <i class="fas fa-chart-pie fa-3x text-primary mb-2"></i>
+                <h3 class="fw-bold text-dark">VISKA</h3>
+            </div>
+
+            <h4 class="fw-bold text-dark mb-1">Selamat Datang!</h4>
+            <p class="text-muted small mb-4">Silakan masuk menggunakan kredensial staf atau owner.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }} text-center py-2 text-small rounded-3">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}">
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-bold">USERNAME</label>
+                    <div class="input-group rounded-3 overflow-hidden">
+                        <span class="input-group-text"><i class="fas fa-user text-muted"></i></span>
+                        <input type="text" name="username" class="form-control" placeholder="Contoh: owner / staff" style="border-right: 1px solid #e9ecef;" required>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label text-muted small fw-bold">PASSWORD</label>
+                    <div class="input-group rounded-3 overflow-hidden">
+                        <span class="input-group-text"><i class="fas fa-lock text-muted"></i></span>
+                        <input type="password" id="passLogin" name="password" class="form-control" placeholder="Masukkan sandi" required>
+                        <button class="btn btn-visibility" type="button" onclick="togglePass('passLogin', this)">
+                            <i class="fas fa-eye text-muted"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill text-white fw-bold shadow-sm mt-2" style="background: linear-gradient(45deg, #4e54c8, #8f94fb); border: none;">
+                    MASUK SISTEM <i class="fas fa-sign-in-alt ms-2"></i>
+                </button>
+                <div class="text-center mt-4">
+                    <small class="text-muted">Belum punya akun? <a href="{{ url_for('auth.register') }}" class="text-primary fw-bold text-decoration-none">Daftar di sini</a></small>
+                </div>
+                
+                <div class="text-center d-lg-none mt-4">
+                    <a href="{{ url_for('main.index') }}" class="text-muted text-decoration-none small fw-bold">
+                        <i class="fas fa-arrow-left me-1"></i> Kembali ke Beranda
+                    </a>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Fungsi Toggle Sandi Mata
+    function togglePass(inputId, btn) {
+        var input = document.getElementById(inputId);
+        var icon = btn.querySelector("i");
+        
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+</script>
+</body>
+</html>

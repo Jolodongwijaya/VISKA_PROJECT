@@ -1,0 +1,7 @@
+# Mengabaikan environment dan file sampah
+env/
+__pycache__/
+*.pyc
+
+# Mengabaikan foto hasil scan dari staf agar server tidak penuh
+app/static/uploads/*
